@@ -78,7 +78,20 @@ El código se vuelve complicado porque al ingresar un anueva tarea se debe reorg
 
 **[ESPACIO PARA TU RESPUESTA 3]**
 
----
+---3.1 API: Es permitir  que dos programas o sitemas diferentes se comuniquen entre si, permitiendo el intercambio de información de fomra segura y organizada.
+---3.2 API REST: es un estilo de arquitectura para diseñar sistemas de comunicación entre computadoras en una red, típicamente la web. En esencia, define un conjunto de reglas que los desarrolladores deben seguir para crear servicios web que sean flexibles, escalables y fáciles de integrar.
+1- Cliente-Servidor: La API separa separa la interfaz del usuario, permite que el front y el backtrabajen de forma independiente.
+2- Sin estados: Cada solicitud que el cliente envia al servidor debe ser completamente independiente, no guarda información de la sesión
+3- Almacenable en caché: Los datos que no cambian a menudo deben ser almacenados en un cache.
+4- Interfaz uniforme: Esta es la característica clave que simplifica las APIs REST. Los sistemas se comunican a través de recursos identificados por URLs y se manipulan usando los verbos HTTP estándar.
+5- Sistemas de capas: Permite que un cliente no necesite saber si esta conectado directamente la servidor.
+---3.3  Endpoint: es la dirección o URL a la que se dirige especificamente  en el caso de link este sería el endpoint /api/character/2
+---3.4 Postman o Thunder Client: sirve principalmente para probar y validar APIs (Application Programming Interfaces). Su función principal es actuar como un cliente simulado que permite a los desarrolladores enviar solicitudes HTTP a los endpoints de una API y ver la respuesta que devuelve el servidor.
+---3.5 **Codigos (100-199)**: su proposito es indicar que la solicitud fue recibida e indican que son respuestas provisionales donde el ciente debe continuar con la solicitud
+**Codigos (200-299):**: su proposito es indicar que la solicitud fue recibida e indica que la acción fue completada sin problemas.
+**Codigos (300-399):**: Su proposito es indicar  que requiere una acción adicional por parte del cliente e indica que el recurso no esta en la ubicación original y se debe acceder a una URL diferente.
+**Codigos (400-499):**: Su proposito es indicar que hay un error en la solicitud por parte del cliente e indica que ha recibido la solicitud pero el problema es del cliente.
+**Codigos (500-599):**: Su proposito es indicar que el servidor falló al intentar cumplir con la solicitud  e indica una falla interna, fallo de lógica en el servidor
 
 ### Pregunta 4: Las Promesas (La solución elegante)
 
