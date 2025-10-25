@@ -137,3 +137,15 @@ Uso Común: Ideal para tareas de limpieza como ocultar un spinner de carga o cer
 * **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
 
 **[ESPACIO PARA TU RESPUESTA 5]**
+---5.1: El principal problema que async/await soluciona o mejora en comparación con el encadenamiento de .then() y .catch() es la legibilidad y la gestión de errores.
+
+1. Legibilidad y Flujo de Control
+Promesas (.then()): Aunque evitan el Callback Hell, el flujo de control sigue siendo no lineal, saltando de un bloque .then() a otro. Esto puede hacer que la lógica secuencial (donde cada paso depende del anterior) sea difícil de seguir.
+
+async/await: Permite escribir la lógica secuencial de arriba abajo, tal como lo harías con el código síncrono. El código se lee de manera más natural, lo que facilita la comprensión del flujo de datos.
+
+2. Manejo de Errores (Usando try...catch)
+Promesas (.catch()): Para manejar errores, usas .catch() al final de la cadena. Esto funciona bien, pero es un mecanismo diferente al que se usa para el código síncrono.
+
+async/await: Permite usar el bloque estándar try...catch para manejar errores asíncronos. Si una Promesa rechaza, el control salta directamente al bloque catch adyacente, usando el mismo mecanismo de manejo de errores que los desarrolladores ya conocen para el código síncrono. Esto simplifica enormemente la depuración y la coherencia del código.
+--5.2: En otras palabras sería las mias máquina con distinta carrocería, ya que lo solo ofrece una sintaxis que hace que la lectura, depuración y escritura del código sea mas cómoda.
