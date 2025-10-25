@@ -100,7 +100,35 @@ El código se vuelve complicado porque al ingresar un anueva tarea se debe reorg
 
 **[ESPACIO PARA TU RESPUESTA 4]**
 
----
+---4.1 una promesa es un contenedor para un valor que aún no esta disponible, pero que se espera que lo este en el futuro.
+**Estado pending**  La operación asincronica aun no ha finalizado, la promesa esta esperando que la tarea se complete.
+**Estado fulfulled** La promesa tiene un valor disponible, este valor es el resultado de la opración asincronica
+**Estado rejected** La Promesa tiene una razón o un error disponible, que explica por qué la operación fracasó.
+
+---4.2 resuelven el problema del "Callback Hell" al introducir un encadenamiento lineal y plano de operaciones asíncronas, eliminando la necesidad de anidar callbacks profundamente.
+En lugar de pasar una función de callback anidada a la función asíncrona (lo que causa la "pirámide de la condenación"), las Promesas utilizan métodos que se encadenan horizontalmente. Esto se conoce como Promise Chaining.
+1. .then(onFulfilled, onRejected)
+El método .then() es el corazón del encadenamiento y se utiliza para manejar el éxito de la Promesa.
+
+Propósito: Especifica qué código debe ejecutarse cuando la Promesa cambia al estado fulfilled (cumplida).
+
+Encadenamiento: Recibe el valor de éxito de la promesa anterior y devuelve una nueva Promesa, permitiendo que la cadena continúe.
+
+Manejo de Errores (Opcional): El método .then() puede tomar un segundo argumento opcional que maneja el estado rejected. Sin embargo, en la práctica, es mejor usar .catch() para una mejor legibilidad.
+
+2. .catch(onRejected)
+El método .catch() se utiliza exclusivamente para manejar el fracaso de la Promesa.
+
+Propósito: Especifica qué código debe ejecutarse cuando la Promesa cambia al estado rejected (rechazada), o cuando cualquier error ocurre en cualquiera de los .then() anteriores de la cadena.
+
+Manejo Centralizado: Su gran ventaja es que, si lo colocas al final de una cadena de .then(), capturará errores de cualquier paso previo en la cadena, evitando la necesidad de manejar errores en cada callback (algo que contribuía al Callback Hell).
+
+3. .finally(onSettled)
+El método .finally() se utiliza para ejecutar código de limpieza, independientemente del resultado de la Promesa.
+
+Propósito: Ejecuta un código una vez que la Promesa ha sido resuelta (es decir, cuando está en estado fulfilled O rejected).
+
+Uso Común: Ideal para tareas de limpieza como ocultar un spinner de carga o cerrar una conexión, ya que el código dentro de finally se ejecuta siempre, haya éxito o error. A diferencia de .then() y .catch(), no recibe argumentos (no le importa el valor o el error).
 
 ### Pregunta 5: Async/Await (Azúcar sintáctico)
 
