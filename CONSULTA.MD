@@ -34,7 +34,34 @@ llamadaInfinita();
 
 **[ESPACIO PARA TU RESPUESTA 2]**
 
----
+---2.1 El callback es una instrucción de que "llame de vuelta cuando.." que permite que l programa no se congele esperando, si no que delegue la tarea, siga ejecutando otras cosas y luego retome el flujo cuando los datos estén listos.
+---2.2 El callback Hell o Pyramid of Doom  es un antipatrón que surge en la programación asíncrona de JavaScript (especialmente en entornos antiguos o con Node.js sin el uso de Promesas).
+
+Se produce cuando múltiples operaciones asíncronas deben ejecutarse en secuencia, donde el resultado de una es necesario para iniciar la siguiente. La única forma de garantizar el orden con callbacks es anidarlos profundamente, uno dentro del otro, creando una estructura visual que se asemeja a una pirámide invertida o un árbol.
+
+código:
+// La función original llama a Tarea 1
+tarea1(function(resultado1) {
+    console.log(`Paso 1: ${resultado1}`);
+    
+    // Tarea 2 depende de resultado1
+    tarea2(resultado1, function(resultado2) {
+        console.log(`Paso 2: ${resultado2}`);
+        
+        // Tarea 3 depende de resultado2
+        tarea3(resultado2, function(resultado3) {
+            console.log(`Paso 3: ${resultado3}`);
+            
+            // Tarea 4 depende de resultado3
+            tarea4(resultado3, function(resultado4) {
+                console.log(`Paso 4: ¡Fin! ${resultado4}`);
+                // ¡...y la pirámide sigue creciendo!
+            });
+        });
+    });
+});
+
+El código se vuelve complicado porque al ingresar un anueva tarea se debe reorganizar el bloque inferior, esto se vuelve dificil de leer para el desarrolador  porque no puede leeer rapido y entender cual tarea va despues de la otra.
 
 ### Pregunta 3: El Mundo de las APIs 
 
