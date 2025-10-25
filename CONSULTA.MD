@@ -9,7 +9,23 @@
 
 **[ESPACIO PARA TU RESPUESTA 1]**
 
----
+---1.1.Un call Stack es una estructura de datos de tipo LIFO, cuya responsabilidad es gestionar la memoria de ejecución de tu código, es decir que se asegura que procese la funciones en el orden correcto. En una analogía seria una bandeja de entrada ya que es de un solo carril en un escritorio y que solo puede tener una cosa encima de la otra.
+Ejecutar el Código: Solo puedes trabajar en la tarea que está justo encima de la bandeja.
+Función Anidada: Si la tarea de la cima te obliga a hacer otra tarea (una sub-tarea), escribes un nuevo papel y lo pones encima del anterior. La tarea original espera.
+Función Finalizada: Cuando terminas una tarea, la sacas de la bandeja. (Se saca el marco de pila).
+El Orden: Siempre trabajas en la última tarea que entró a la bandeja. Esto asegura que nunca olvides dónde retomar el trabajo pendiente.
+
+---1.2 El error Maximum call stack size exceeded (o "Se ha excedido el tamaño máximo de la pila de llamadas") es el mensaje que el motor de JavaScript emite cuando la Pila de Llamadas (Call Stack) se ha llenado por completo y no tiene más espacio.
+
+Código:
+// La función se llama a sí misma sin una condición para detenerse.
+function llamadaInfinita() {
+    // Cada vez que se llama, se añade un nuevo 'marco' a la pila de llamadas.
+    llamadaInfinita(); 
+}
+
+// Inicia el ciclo.
+llamadaInfinita();
 
 ### Pregunta 2: Los Callbacks
 
